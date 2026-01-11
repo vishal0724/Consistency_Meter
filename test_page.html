@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./fevicon.svg">
+    <title>Test Page</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: "Nunito Sans", sans-serif;
+        }
+
+        body {
+            background-color: rgb(240, 245, 245);
+        }
+
+        .test_container {
+            width: 600px;
+            margin: 80px auto;
+            padding: 30px 40px;
+            background-color: white;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .test_container h2 {
+            margin-bottom: 20px;
+            font-size: x-larger;
+        }
+
+        .test_container p {
+            font-size: large;
+            line-height: 24px;
+            color: rgb(142, 152, 156);
+        }
+
+        .test_container button {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: medium;
+            padding: 7px 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            border: none;
+            background-color: lightblue;
+            cursor: pointer;
+        }
+
+        .test_container button:hover {
+            background-color: deepskyblue;
+            font-size: large;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test_container">
+        <h2>Question</h2>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <p>What is the capital of France?</p>
+        <button onclick="backToDash()">Submit Test</button>
+
+    </div>
+
+    <script>
+        function getUserData() {
+            return JSON.parse(localStorage.getItem("userData") || "[]");
+        }
+        function saveUserData(data) {
+            localStorage.setItem("userData", JSON.stringify(data));
+        }
+
+        function backToDash() {
+            const username = new URLSearchParams(location.search).get('user');
+
+            const users = getUserData();
+            console.log(users, username);
+            users.forEach(user => {
+                if (user.username === username) {
+                    user.coin += 5;
+
+                    if (!user.time_log) {
+                        user.time_log = new Date().getMinutes();
+                        user.strike = 1;
+                        alert(`Congratulations ${username}! You have successfully completed the test.
+                        \nYou have earned 5 coins and 1 strike.`);
+
+                    } else if ((new Date().getMinutes() - user.time_log) > 0 && (new Date().getMinutes() - user.time_log) < 2) {
+                        user.time_log = new Date().getMinutes();
+                        user.strike = user.strike + 1;
+                        alert(`Congratulations ${username}! You have successfully completed the test.
+                        \nYou have earned 5 coins and 1 strike.`);
+
+                    } else if ((new Date().getMinutes() - user.time_log) == 0) {
+                        alert("You have already taken the test within the last one minute. \nStrike not added.\nBut you got 5 coins.");
+                    }
+                    else if ((new Date().getMinutes() - user.time_log) >= 2) {
+                        user.time_log = new Date().getMinutes();
+                        user.strike = 1;
+                        alert(`Congratulations ${username}! You have successfully completed the test.
+                        \nBut Strike has broken.
+                        \nSo, You got 5 coins and strike become 1.`);
+                    }
+                }
+                saveUserData(users);
+                [3, 7, 12, 18].forEach(minutes => {
+                    if (user.strike == minutes && new Date().getMinutes() !== user.last_bonus_time) {
+                        user.coin = user.coin + minutes * 2;
+                        user.last_bonus_time = new Date().getMinutes();
+                        alert(`Superb! 🎉\nYou have received ${minutes * 2} bonus coins for maintaining a ${minutes} strike.`);
+                    }
+                });
+            });
+            saveUserData(users);
+            window.location.href = 'dashboard.html?user=' + encodeURIComponent(username);
+        }
+    </script>
+</body>
+
+</html>

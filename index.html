@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login Page</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: larger;
+            display: flex;
+            background-color: rgb(240, 245, 245);
+            justify-content: center;
+            align-items: center;
+            margin-top: 150px;
+        }
+
+        .login h2 , .register h2 {
+            text-align: center;
+        }
+
+        .login input, .register input {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 30px;
+            background-color: rgb(240, 245, 245);
+            padding: 5px;
+            margin-top: 5px 0px 5px 0px;
+            border-radius: 4px;
+            border: none;
+        }
+
+        .login, .register {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px 20px 30px 20px;
+            border-radius: 12px;
+        }
+
+        .login p, .register p {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .login button, .register button {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: medium;
+            padding: 7px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: none;
+            background-color: lightblue;
+            cursor: pointer;
+        }
+
+        a {
+            color: lightblue;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login">
+        <h2>Login</h2>
+        <form>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" placeholder="Just type anything"><br><br>
+        </form><br>
+
+        <button type="button" onclick="login()">Login</button>
+        <p> Don't have an account?</p>
+        <a>Register here</a>
+    </div>
+
+    <div class="register" style="display: none;">
+        <h2>Register</h2>
+        <form>
+            <label for="reusername">Username:</label><br>
+            <input type="text" id="reusername" name="username" required><br><br>
+            <label for="repassword">Password:</label><br>
+            <input type="password" id="repassword" name="password" placeholder="Just type anything"><br><br>
+        </form><br>
+        <button type="button" onclick="register()">Register</button>
+        <a></a>
+    </div>
+
+    <script src="./login_index_script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./fevicon.svg">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="./dashboard_style.css">
+</head>
+
+<body>
+    <header>
+        <h1><span>Exam Dashboard</span></h1>
+        <div class="account_info">
+            <div class="coin" title="Coins">
+                <span>00 🪙</span>
+            </div>
+            <div class="strike" title="Strike">
+                <span>00 🔥</span>
+            </div>
+            <div class="img-name" title="User Profile">
+                <img src="https://devfolio-prod.s3.ap-south-1.amazonaws.com/assets/avatar@1x.png" alt="User Avatar"
+                    width="40" height="40">
+                <p>---</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="yourself">
+            <div class="greeting">
+                <h2>Hey, <span>Vishal</span></h2>
+                <h3>How are you doing today?</h3>
+            </div>
+            <div class="incourage_content">
+                <p>You are doing well.</p>
+                <p>Try to be consistent as always.</p>
+            </div>
+            <div class="past_test">
+                <h3>Your Past Test Scores</h3>
+                <ul>
+                    <li>Algebra - 85%</li>
+                    <li>Geometry - 90%</li>
+                    <li>Calculus - 78%</li>
+                    <li>Trigonometry - 88%</li>
+                    <li>Statistics - 92%</li>
+                    <li>Probability - 80%</li>
+                    <li>Number Theory - 75%</li>
+                    <li>Combinatorics - 89%</li>
+                    <li>Linear Algebra - 84%</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test_go_link">
+            <div class="test_intro">
+                <h2>Today's Test</h2>
+                <h3><span>Polynomial</span></h3>
+            </div>
+            <div class="test_info">
+                <img src="./poly_image.jpg" alt="Poly-Img">
+                <div class="test_info_text">
+                    <p>Duration: 3hr</p>
+                    <p>Total Questions: 10</p>
+                    <p>Live: 4:00 AM -- </p>
+                </div>
+
+            </div>
+            <button onclick="startTest()">Start Test</button>
+        </div>
+    </div>
+    <script>
+        const username = new URLSearchParams(location.search).get('user');
+        document.querySelector(".img-name p").textContent = username;
+        document.querySelector(".greeting h2 span").textContent = username;
+
+        function startTest() {
+            window.location.href = 'test_page.html?user=' + encodeURIComponent(username);
+        }
+
+        function getUserData() {
+            return JSON.parse(localStorage.getItem("userData") || "[]");
+        }
+        function saveUserData(data) {
+            localStorage.setItem("userData", JSON.stringify(data));
+        }
+        const users = getUserData();
+        users.forEach(user => {
+            if (user.username === username) {
+                document.querySelector(".coin span").textContent = user.coin + " 🪙";
+                document.querySelector(".strike span").textContent = user.strike + " 🔥";
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>
